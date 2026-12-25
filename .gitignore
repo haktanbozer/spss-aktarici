@@ -1,0 +1,19 @@
+build/
+lib/
+backup/
+*.lps
+*.o
+*.ppu
+*.exe
+*.zip
+__pycache__/
+
+# Program çıktıları ve veri: kişisel/lisanslı veri yanlışlıkla yüklenmesin
+*_kodlu*.xlsx
+*_syntax*.sps
+*_rapor*.txt
+*.csv
+*.sav
+*.xls
+*.xlsx
+!ornek/anket.xlsx
