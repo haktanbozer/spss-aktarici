@@ -135,33 +135,12 @@ Eski Windows sürümlerinde ve farklı SPSS sürümlerinde deneyenlerin geri bil
 - Takma kod anonimleştirme değildir, kaynak dosyayla eşleştirilebilir.
 - Düzenlemeler proje olarak saklanmaz.
 
-## Derleme
+## Geliştirme
 
-[Lazarus](https://www.lazarus-ide.org/) ile `src/SpssAktarici.lpi` dosyasını açıp derle. Ek paket gerekmez.
+Derleme, testler ve kod yapısı: [GELISTIRME.md](GELISTIRME.md). Sürüm geçmişi: [CHANGELOG.md](CHANGELOG.md).
 
-Komut satırı sürümü için Free Pascal yeterli:
+## Lisans
 
-```sh
-./derle.sh                      # Linux, build/linux/spssaktar
-build/linux/spssaktar --yardim
-```
-
-Testler (Python 3, `openpyxl` ve `xlwt` gerekir; PSPP ve LibreOffice varsa onlarla da dener):
-
-```sh
-pip install openpyxl xlwt
-python3 tests/test_aktar.py
-```
-
-| Dosya | Görevi |
-|---|---|
-| `src/mainform.pas` | Pencere |
-| `src/ssanalyze.pas` | Sütun türü, kodlama ve ölçüm düzeyi |
-| `src/sscodebook.pas` | Kod kitabı okuma |
-| `src/sskvkk.pas` | Kişisel veri taraması |
-| `src/sssyntax.pas` | Syntax üretimi |
-| `src/ssreadxlsx.pas`, `ssreadxls.pas`, `ssreadcsv.pas` | Dosya okuyucular |
-
-## Not
+[MIT](LICENSE). Programa bağlanan Free Pascal, Lazarus ve diğer kütüphanelerin lisansları: [lisanslar/](lisanslar/README.md).
 
 SPSS, IBM'in tescilli markasıdır. Bu proje IBM ile ilişkili değildir.
