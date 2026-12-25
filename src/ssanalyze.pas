@@ -652,6 +652,40 @@ end;
   karşılık gelen bir kod sütunu varsa kendi numaramızı uydurmak yerine o kodlar
   kullanılır; kod sütununun etiketleri de yazılardan doldurulur. }
 procedure TAnalysis.MatchCodeColumns;
+
+  { "Makro_Sektor" ile "Sektor_Kod" ilgili, "Şehir" ile "Risk_Kod" değil. Küçük
+    tablolarda alakasız sütunlar rastlantıyla bire bir denk düşebilir. }
+  function ShareWord(const A, B: string): Boolean;
+  var
+    X, Y, W: string;
+    P: Integer;
+
+    function Words(const S: string): string;
+    var
+      Q: Integer;
+    begin
+      Result := AsciiKey(S);
+      for Q := 1 to Length(Result) do
+        if not (Result[Q] in ['a'..'z', '0'..'9']) then
+          Result[Q] := ' ';
+      Result := ' ' + CleanSpaces(Result) + ' ';
+    end;
+
+  begin
+    X := Words(A);
+    Y := TrimLeft(Words(B));
+    while Y <> '' do
+    begin
+      P := Pos(' ', Y);
+      W := Copy(Y, 1, P - 1);
+      Delete(Y, 1, P);
+      if (Length(W) > 1) and (Pos('kod', W) <> 1) and (Pos('code', W) <> 1)
+        and (Pos(' ' + W + ' ', X) > 0) then
+        Exit(True);
+    end;
+    Result := False;
+  end;
+
 var
   I, J, K, R: Integer;
   T, N: TVariable;
@@ -672,7 +706,8 @@ begin
       N := Vars[J];
       Name := AsciiKey(N.Caption);
       Fits := (N.VarType = vtNumber) and not N.TextCoded and (Length(N.Labels) > 0)
-        and ((Pos('kod', Name) > 0) or (Pos('code', Name) > 0));
+        and ((Pos('kod', Name) > 0) or (Pos('code', Name) > 0))
+        and (Length(T.Labels) > 1) and ShareWord(T.Caption, N.Caption);
       if not Fits then
         Continue;
       SetLength(Map, Length(T.Labels));
@@ -1105,7 +1140,7 @@ var
     DotProof := False;
     CommaProof := False;
     for R := HeaderRow + 1 to Sheet.RowCount - 1 do
-      for C := 0 to Sheet.ColCount - 1 do
+      for C := 0 to Sheet.RowLength(R) - 1 do
       begin
         Cell := Sheet.Cell(R, C);
         if (Cell.Kind <> ckText) or not (Cell.Text[1] in ['0'..'9', '-', '+', ' ']) then
@@ -1146,7 +1181,8 @@ begin
       if Sheet.Cell(HeaderRow, C).Kind <> ckEmpty then
         KeepNames := KeepNames and IsValidVarName(CleanSpaces(Sheet.Cell(HeaderRow, C).Text));
     for C := 0 to Sheet.ColCount - 1 do
-      AddColumn(C);
+      if Sheet.ColUsed(C) then
+        AddColumn(C);
     AlignScales;
     MatchCodeColumns;
     CheckConstants;

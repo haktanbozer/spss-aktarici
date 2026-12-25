@@ -412,6 +412,29 @@ class Details(Base):
         _, _, d = self.run_app(path)
         self.assertEqual([r[0] for r in d[1:]], texts)
 
+    def test_unrelated_code_column(self):
+        _, raw, _ = self.run_app(self.xlsx([["Şehir", "Risk_Kod"]] + [["Ankara", 7], ["İzmir", 9]] * 4))
+        s = raw.decode("utf-8-sig")
+        self.assertIn("1 'Ankara'", s)
+        self.assertNotIn("7 'Ankara'", s)
+
+    def test_stray_far_cell(self):
+        path = self.xlsx([["a", "b"], [1.5, "x"], [2.5, "y"]])
+        wb = openpyxl.load_workbook(path)
+        wb.active["XFD1048576"] = "son"
+        wb.save(path)
+        _, _, d = self.run_app(path)
+        self.assertEqual([r[:2] for r in d[1:3]], [[1.5, "x"], [2.5, "y"]])
+
+    def test_long_path(self):
+        sub = os.path.join(self.dir, *["u" * 40] * 4)
+        os.makedirs(sub)
+        path = os.path.join(sub, "a.xlsx")
+        shutil.copy(self.xlsx([["a"], [1.5]]), path)
+        _, raw, _ = self.run_app(path)
+        line = [l for l in raw.decode("utf-8-sig").split("\r\n") if "/FILE=" in l][0]
+        self.assertTrue(line.endswith("a_kodlu.xlsx'"), line)
+
     def test_big(self):
         path = self.xlsx([["a", "b", "c"]] + [[i + .5, f"kişi {i}", "Evet"] for i in range(30000)])
         _, _, d = self.run_app(path)

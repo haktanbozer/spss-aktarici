@@ -23,6 +23,7 @@ type
   private
     FRows: array of array of TCell;
     FRowCount, FColCount: Integer;
+    FColUsed: array of Boolean;
   public
     SheetName: string;
     Notes: TStringList;
@@ -31,6 +32,10 @@ type
     procedure Put(Row, Col: Integer; Kind: TCellKind; Num: Double; const Text: string);
     function Cell(Row, Col: Integer): TCell;
     function RowIsEmpty(Row: Integer): Boolean;
+    { Uçta unutulmuş tek hücre binlerce boş sütunu taratmasın. }
+    function ColUsed(Col: Integer): Boolean;
+    { Satırdaki son dolu hücrenin sırası + 1. }
+    function RowLength(Row: Integer): Integer;
     property RowCount: Integer read FRowCount;
     property ColCount: Integer read FColCount;
   end;
@@ -79,6 +84,9 @@ begin
     SetLength(FRows, (Row + 1) + (Row div 2) + 16);
   if Col >= Length(FRows[Row]) then
     SetLength(FRows[Row], Col + 1);
+  if Col >= Length(FColUsed) then
+    SetLength(FColUsed, Col + 1);
+  FColUsed[Col] := True;
   FRows[Row][Col].Kind := Kind;
   FRows[Row][Col].Num := Num;
   FRows[Row][Col].Text := Text;
@@ -93,6 +101,18 @@ begin
   Result := Default(TCell);
   if (Row >= 0) and (Row < FRowCount) and (Col >= 0) and (Col < Length(FRows[Row])) then
     Result := FRows[Row][Col];
+end;
+
+function TSheet.ColUsed(Col: Integer): Boolean;
+begin
+  Result := (Col >= 0) and (Col < Length(FColUsed)) and FColUsed[Col];
+end;
+
+function TSheet.RowLength(Row: Integer): Integer;
+begin
+  Result := 0;
+  if (Row >= 0) and (Row < FRowCount) then
+    Result := Length(FRows[Row]);
 end;
 
 function TSheet.RowIsEmpty(Row: Integer): Boolean;

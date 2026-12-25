@@ -147,7 +147,8 @@ begin
   begin
     Line('GET DATA');
     Line('  /TYPE=XLSX');
-    Line('  /FILE=' + Quote(Opt.DataFile));
+    { Yol bölünmez: metin birleştirme (+) burada her sürümde kabul edilmeyebilir. }
+    Line('  /FILE=''' + StringReplace(Opt.DataFile, '''', '''''', [rfReplaceAll]) + '''');
     Line('  /SHEET=name ''Veri''');
     Line('  /CELLRANGE=full');
     Line('  /READNAMES=on.');
