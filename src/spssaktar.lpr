@@ -3,6 +3,11 @@ program spssaktar;
 
 {$mode objfpc}{$H+}{$codepage utf8}
 
+{$ifdef windows}
+  { DEP (0x100) ve ASLR (0x40); ASLR için exe'de yer değiştirme tablosu gerekir. }
+  {$SetPEOptFlags $0140}
+{$endif}
+
 uses
   {$ifdef unix}cwstring,{$endif}
   {$ifdef windows}Windows, ShellApi,{$endif}

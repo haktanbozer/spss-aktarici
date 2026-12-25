@@ -9,6 +9,11 @@ uses
 
 {$R *.res}
 
+{$ifdef windows}
+  { DEP (0x100) ve ASLR (0x40); ASLR için exe'de yer değiştirme tablosu gerekir. }
+  {$SetPEOptFlags $0140}
+{$endif}
+
 begin
   Application.Scaled := False; { ölçekleme TMainForm.Create içinde }
   Application.Title := 'SPSS Aktarıcı';
