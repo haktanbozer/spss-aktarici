@@ -88,6 +88,7 @@ uses
 
 const
   AppTitle = 'SPSS Aktarıcı';
+  AppVersion = '1.0.0'; { SpssAktarici.lpi ile aynı olmalı }
   cName = 1;
   cCaption = 2;
   cType = 3;
@@ -156,7 +157,7 @@ begin
   inherited CreateNew(AOwner);
   FNames := TStringList.Create;
   FOldWindows := OldWindowsNotice;
-  Caption := AppTitle;
+  Caption := AppTitle + ' ' + AppVersion;
   SetBounds(0, 0, 1080, 700);
   Constraints.MinWidth := 760;
   Constraints.MinHeight := 480;

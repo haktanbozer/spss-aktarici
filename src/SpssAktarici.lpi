@@ -13,8 +13,8 @@
     </General>
     <VersionInfo>
       <UseVersionInfo Value="True"/>
-      <MinorVersionNr Value="1"/>
-      <StringTable FileDescription="SPSS Aktarıcı" ProductName="SPSS Aktarıcı"/>
+      <MajorVersionNr Value="1"/>
+      <StringTable FileDescription="SPSS Aktarıcı" ProductName="SPSS Aktarıcı" ProductVersion="1.0.0"/>
     </VersionInfo>
     <BuildModes><Item Name="Default" Default="True"/></BuildModes>
     <RequiredPackages><Item><PackageName Value="LCL"/></Item></RequiredPackages>
